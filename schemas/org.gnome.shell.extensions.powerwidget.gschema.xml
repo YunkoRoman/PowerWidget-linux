@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.powerwidget" path="/org/gnome/shell/extensions/powerwidget/">
+    <key name="shortcut-clipboard" type="as">
+      <default><![CDATA[['<Super><Shift>v']]]></default>
+      <summary>Open the clipboard history window</summary>
+    </key>
+    <key name="shortcut-popup" type="as">
+      <default>[]</default>
+      <summary>Open the widget</summary>
+    </key>
+    <key name="shortcut-sleep" type="as">
+      <default>[]</default>
+      <summary>Toggle sleep prevention</summary>
+    </key>
+    <key name="clipboard-history" type="b">
+      <default>true</default>
+      <summary>Keep clipboard history</summary>
+    </key>
+    <key name="pulse" type="b">
+      <default>true</default>
+      <summary>Pulse the dot</summary>
+    </key>
+  </schema>
+</schemalist>

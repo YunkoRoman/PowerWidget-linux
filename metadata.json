@@ -1,0 +1,8 @@
+{
+  "uuid": "powerwidget@yunkoroman",
+  "name": "PowerWidget",
+  "description": "Power draw, battery data and forecast, CPU/MEM/DISK rings and small tools in the top bar.",
+  "shell-version": ["49"],
+  "settings-schema": "org.gnome.shell.extensions.powerwidget",
+  "url": "https://github.com/YunkoRoman/PowerWidget"
+}

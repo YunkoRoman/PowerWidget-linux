@@ -1,0 +1,44 @@
+.pw-dot { width: 10px; height: 10px; border-radius: 5px; }
+.pw-popup { width: 380px; spacing: 12px; }
+.pw-scroll { max-height: 440px; }
+.pw-section { spacing: 10px; }
+.pw-hint { font-size: 0.8em; }
+.pw-error { font-size: 0.85em; color: #e84529; }
+.pw-ring { width: 66px; height: 66px; }
+.pw-ring-name { font-size: 0.75em; font-weight: bold; }
+.pw-ring-value { font-size: 0.85em; font-weight: bold; padding-top: 4px; }
+.pw-tabs { spacing: 4px; }
+.pw-tab, .pw-button, .pw-switch { padding: 5px 10px; border-radius: 8px; background-color: rgba(128, 128, 128, 0.16); }
+.pw-tab:hover, .pw-button:hover, .pw-switch:hover, .pw-clip:hover { background-color: rgba(128, 128, 128, 0.3); }
+.pw-tab:focus, .pw-button:focus, .pw-switch:focus, .pw-clip:focus { box-shadow: inset 0 0 0 2px -st-accent-color; }
+.pw-tab:checked { background-color: -st-accent-color; color: -st-accent-fg-color; font-weight: bold; }
+.pw-switch { min-width: 52px; text-align: center; }
+.pw-switch.pw-on { background-color: -st-accent-color; color: -st-accent-fg-color; }
+.pw-row { spacing: 12px; }
+.pw-big-row { spacing: 8px; }
+.pw-big { font-size: 3.4em; font-weight: bold; }
+.pw-caption { padding-bottom: 10px; }
+.pw-chip { spacing: 6px; padding: 4px 8px; border-radius: 8px; background-color: rgba(128, 128, 128, 0.14); font-size: 0.85em; font-weight: bold; }
+.pw-chip-dot { width: 8px; height: 8px; border-radius: 4px; }
+.pw-forecast { padding: 8px 12px; border-radius: 10px; }
+.pw-forecast.pw-empty { background-color: rgba(232, 69, 41, 0.16); }
+.pw-forecast.pw-full { background-color: rgba(26, 158, 82, 0.16); }
+.pw-forecast-time { font-size: 1.5em; font-weight: bold; }
+.pw-tiles { spacing: 8px; }
+.pw-tile { padding: 8px 10px; border-radius: 8px; background-color: rgba(128, 128, 128, 0.1); }
+.pw-tile-value { font-size: 1.2em; font-weight: bold; }
+.pw-chart { height: 100px; }
+.pw-axis { font-size: 0.7em; width: 24px; }
+.pw-footer { spacing: 8px; }
+.pw-clip { padding: 6px 8px; border-radius: 8px; }
+.pw-dialog { width: 560px; }
+.pw-search-scroll { height: 320px; margin: 10px 0; }
+.pw-search-row { padding: 8px 10px; border-radius: 8px; }
+.pw-search-row:selected { background-color: -st-accent-color; color: -st-accent-fg-color; }
+.pw-search-box { spacing: 10px; }
+.pw-lock { background-color: rgba(0, 0, 0, 0.88); color: white; }
+.pw-lock-box { spacing: 18px; }
+.pw-lock-title { font-size: 1.4em; font-weight: bold; }
+.pw-lock-time { font-size: 3em; text-align: center; }
+.pw-lock-button { padding: 10px 18px; border-radius: 10px; background-color: rgba(255, 255, 255, 0.16); }
+.pw-lock-button:hover { background-color: rgba(255, 255, 255, 0.3); }

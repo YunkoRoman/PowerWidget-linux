@@ -52,6 +52,11 @@ check(a.busy === 150 && a.total === 1000, 'cpu ticks: idle and iowait are not bu
 check(C.cpuPercent({busy: 100, total: 1000}, {busy: 150, total: 1200}) === 25, 'cpu delta');
 check(C.cpuPercent({busy: 5, total: 10}, {busy: 5, total: 10}) === null, 'cpu no ticks');
 check(C.memPercent('MemTotal: 1000 kB\nMemFree: 100 kB\nMemAvailable: 250 kB\n') === 75, 'memory used = total - available');
+const mem = C.memBytes('MemTotal: 1000 kB\nMemFree: 100 kB\nMemAvailable: 250 kB\n');
+check(mem.total === 1024000 && mem.free === 256000 && C.memBytes('') === null, 'memory total and free bytes');
+check(C.formatSpace({total: 8 * 1024 ** 3, free: 3.25 * 1024 ** 3}, 1024) === '8.0 / 3.3 ГБ', 'total / free, binary');
+check(C.formatSpace({total: 250e9, free: 177.4e9}, 1000) === '250 / 177 ГБ', 'big sizes without decimals');
+check(C.formatSpace(null, 1000) === '', 'no size, no text');
 
 let clips = C.addClip([], 'one', 1);
 clips = C.addClip(clips, 'two', 2);

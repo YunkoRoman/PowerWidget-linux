@@ -32,9 +32,10 @@ Remove: `gnome-extensions disable powerwidget@yunkoroman`, delete the link in
 - Clipboard actions: paste (Ctrl+V, Ctrl+Shift+V in terminals), copy only, delete. History is text only.
 - Keyboard cleaning covers the screen with an "enable keyboard" button; a short press of the power button is ignored too (holding it still powers off).
 - Locking the screen disables extensions: sleep prevention turns off and the graph starts again.
-- External monitor (needs `sudo apt install ddcutil`, otherwise the controls are hidden): brightness slider, and for LG a
-  one-way "switch to HDMI 1" button (vendor command; the LG WK95U ignores the standard one and does not listen on an
-  inactive input, so switching back is done with the monitor's joystick or from the device on HDMI 1).
+- External monitor (needs `sudo apt install ddcutil`, otherwise the controls are hidden): brightness slider, and for LG
+  one-way buttons for the other inputs the monitor lists in its capabilities (the current HDMI one, known from the EDID,
+  is left out). (Vendor command; the LG WK95U ignores the standard one, reports a wrong current input and does not listen
+  on an inactive one, so switching back is done with the monitor's joystick or from the device on the other input.)
 - No launch-at-login switch (extensions load by themselves).
 - Not built: CPU power from RAPL (needs root), charge limit via `charge_control_end_threshold` (needs root).
 

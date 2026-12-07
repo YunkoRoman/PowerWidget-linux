@@ -91,6 +91,35 @@ Invalid display
 `;
 const mon = C.parseDetect(detect);
 check(mon.bus === 2 && mon.maker === 'GSM' && mon.model === 'LG HDR 4K', 'external monitor found, laptop panel skipped');
+check(mon.connector === 'card0-HDMI-A-1', 'DRM connector of the monitor');
+
+// Real EDID extension data blocks of the LG WK95U read over its HDMI 2 input (timings and serial cut off).
+const hex = '02033b714d9022201f1203040161605d5e5f230907076d030c002000b83c20006001020367d85dc401788003e30f0003e305c000e606050152485d';
+const edid = new Uint8Array([...new Array(128).fill(0), ...hex.match(/../g).map(b => parseInt(b, 16))]);
+check(C.hdmiPort(edid) === 2, 'monitor input of the cable from the EDID');
+check(C.hdmiPort(edid.slice(0, 128)) === null && C.hdmiPort(new Uint8Array(0)) === null, 'no HDMI block: port unknown');
+
+// Real part of `ddcutil capabilities` output of the LG WK95U.
+const caps = `   Feature: 14 (Select color preset)
+      Values:
+         05: 6500 K
+         0b: User 1
+   Feature: 60 (Input Source)
+      Values:
+         11: HDMI-1
+         12: HDMI-2
+         0f: DisplayPort-1
+         10: DisplayPort-2
+   Feature: AC (Horizontal frequency)
+   Feature: D6 (Power mode)
+      Values:
+         01: DPM: On,  DPMS: Off
+`;
+const inputs = C.parseInputs(caps);
+check(inputs.map(i => i.name).join() === 'HDMI-1,HDMI-2,DisplayPort-1,DisplayPort-2' && inputs[2].code === 0x0f, 'inputs listed by the monitor');
+check(C.parseInputs('DDC communication failed').length === 0, 'no input list');
+check(C.otherInputs(inputs, 2).map(i => i.name).join() === 'HDMI-1,DisplayPort-1,DisplayPort-2', 'current input has no button');
+check(C.otherInputs(inputs, null).length === 4, 'current input unknown: all buttons');
 check(C.parseDetect(detect.slice(detect.indexOf('Invalid'))) === null && C.parseDetect('') === null, 'no usable monitor');
 const v = C.parseVcp('VCP 10 C 59 100\n');
 check(v.value === 59 && v.max === 100, 'brightness value and maximum');

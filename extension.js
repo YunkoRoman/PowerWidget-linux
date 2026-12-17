@@ -9,6 +9,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {ClipboardHistory} from './lib/clipboard.js';
+import {Fan} from './lib/fan.js';
 import {Monitor} from './lib/monitor.js';
 import {PowerStore} from './lib/store.js';
 import {Usage} from './lib/system.js';
@@ -39,11 +40,13 @@ export default class PowerWidgetExtension extends Extension {
         this._sleep = new SleepGuard();
         this._lock = new KeyboardLock();
         this._monitor = new Monitor();
+        this._fan = new Fan();
         this._clips = new ClipboardHistory(this._settings);
         this._store = new PowerStore(() => this._onSample());
         this._sleep.onChange = () => this._indicator.menu.isOpen && this._view?.changed(1);
         this._clips.onChange = () => this._indicator.menu.isOpen && this._view?.changed(2);
         this._monitor.onChange = () => this._indicator.menu.isOpen && this._view?.changed(1);
+        this._fan.onChange = () => this._indicator.menu.isOpen && this._view?.changed(1);
 
         this._openId = this._indicator.menu.connect('open-state-changed', (_menu, open) => (open ? this._open() : this._close()));
         Main.panel.addToStatusArea(this.uuid, this._indicator);
@@ -98,6 +101,7 @@ export default class PowerWidgetExtension extends Extension {
             this._view = new View({
                 store: this._store,
                 usage: this._usage,
+                fan: this._fan,
                 clips: this._clips,
                 sleep: this._sleep,
                 monitor: this._monitor,
@@ -141,9 +145,10 @@ export default class PowerWidgetExtension extends Extension {
         this._sleep.destroy();
         this._clips.destroy();
         this._monitor.destroy();
+        this._fan.destroy();
         this._store.destroy();
         this._indicator.destroy();
-        this._lock = this._sleep = this._monitor = this._clips = this._store = this._indicator = null;
+        this._lock = this._sleep = this._monitor = this._fan = this._clips = this._store = this._indicator = null;
         this._dot = this._item = this._usage = this._settings = null;
     }
 }

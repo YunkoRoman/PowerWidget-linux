@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PowerWidget
+Comment=Налаштування PowerWidget
+Exec=gnome-extensions prefs powerwidget@yunkoroman
+Icon=powerwidget
+Terminal=false
+Categories=Settings;GNOME;GTK;
+StartupNotify=false

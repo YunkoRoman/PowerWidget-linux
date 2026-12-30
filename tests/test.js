@@ -1,4 +1,5 @@
 import * as C from '../lib/core.js';
+import {F, Health, TESTED} from '../lib/health.js';
 import System from 'system';
 
 let failed = 0;
@@ -129,6 +130,27 @@ check(C.parseDetect(detect.slice(detect.indexOf('Invalid'))) === null && C.parse
 const v = C.parseVcp('VCP 10 C 59 100\n');
 check(v.value === 59 && v.max === 100, 'brightness value and maximum');
 check(C.parseVcp('VCP 10 ERR') === null && C.parseVcp('DDC communication failed') === null && C.parseVcp('VCP 10 C 5 0') === null, 'bad brightness reply');
+
+// compatibility warnings
+const health = (version, warned = []) => {
+    const shown = [], saved = [];
+    const h = new Health({version, warned, notify: t => shown.push(t), log: () => {}, save: w => saved.splice(0, Infinity, ...w)});
+    return {h, shown, saved};
+};
+const good = health(`${TESTED}.1`);
+good.h.warnUntested();
+check(good.shown.length === 0 && good.h.banner === '' && good.h.run(F.power, () => 5) === 5, 'tested shell: no warnings');
+const boom = () => { throw new Error('x'); };
+check(good.h.run(F.sleep, boom) === null && good.h.run(F.sleep, boom) === null && good.shown.length === 1, 'broken feature is reported once');
+check(good.h.banner.includes(F.sleep) && !good.h.banner.includes(F.power), 'banner lists only what is broken');
+const next = health(`${TESTED + 1}.0`, [`${TESTED}`, `${TESTED}:${F.sleep}`]);
+next.h.warnUntested();
+next.h.run(F.sleep, boom);
+check(next.shown.length === 2 && next.h.banner.includes(`GNOME ${TESTED + 1}`), 'newer shell: update warning');
+const again = health(`${TESTED + 1}.0`, next.saved);
+again.h.warnUntested();
+again.h.run(F.sleep, boom);
+check(again.shown.length === 0 && again.h.banner !== '', 'after unlock: banner, no repeated notification');
 
 print(failed ? `${failed} FAILED` : 'ALL PASSED');
 System.exit(failed ? 1 : 0);

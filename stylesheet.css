@@ -4,6 +4,8 @@
 .pw-section { spacing: 10px; }
 .pw-hint { font-size: 0.8em; }
 .pw-error { font-size: 0.85em; color: #e84529; }
+.pw-banner { spacing: 8px; padding: 10px 12px; border-radius: 10px; background-color: rgba(245, 194, 17, 0.2); }
+.pw-banner-text { font-size: 0.85em; }
 .pw-ring { width: 66px; height: 66px; }
 .pw-ring-name { font-size: 0.75em; font-weight: bold; }
 .pw-ring-value { font-size: 0.85em; font-weight: bold; padding-top: 4px; }

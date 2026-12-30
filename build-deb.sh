@@ -13,9 +13,6 @@ mkdir -p "$ext" "$stage/usr/share/applications" \
     "$stage/usr/share/icons/hicolor/scalable/apps" "$stage/DEBIAN"
 cp -r "$here/lib" "$here/schemas" "$ext/"
 cp "$here/extension.js" "$here/prefs.js" "$here/metadata.json" "$here/stylesheet.css" "$ext/"
-mkdir -p "$stage/usr/libexec" "$stage/usr/share/polkit-1/actions"
-cp "$here/fan/powerwidget-fan" "$stage/usr/libexec/powerwidget-fan"
-cp "$here/fan/org.powerwidget.fan.policy" "$stage/usr/share/polkit-1/actions/org.powerwidget.fan.policy"
 cp "$here/powerwidget.desktop" "$stage/usr/share/applications/powerwidget.desktop"
 cp "$here/powerwidget.svg" "$stage/usr/share/icons/hicolor/scalable/apps/powerwidget.svg"
 
@@ -25,7 +22,7 @@ Version: $version
 Section: gnome
 Priority: optional
 Architecture: all
-Depends: gnome-shell (>= 49), polkitd | policykit-1
+Depends: gnome-shell (>= 49)
 Recommends: ddcutil
 Maintainer: Roman Yunko <romanyunko96@gmail.com>
 Homepage: https://github.com/YunkoRoman/PowerWidget
@@ -45,7 +42,6 @@ chmod 755 "$stage/DEBIAN/postinst"
 
 find "$stage" -type d -exec chmod 755 {} +
 find "$stage/usr" -type f -exec chmod 644 {} +
-chmod 755 "$stage/usr/libexec/powerwidget-fan"
 mkdir -p "$here/dist"
 out="$here/dist/powerwidget_${version}_all.deb"
 fakeroot dpkg-deb --build "$stage" "$out" >/dev/null

@@ -1,6 +1,6 @@
 # PowerWidget for Linux
 
-GNOME Shell 49 port of the macOS [PowerWidget](https://github.com/YunkoRoman/PowerWidget): a pulsing dot in the top bar,
+GNOME Shell 49+ port of the macOS [PowerWidget](https://github.com/YunkoRoman/PowerWidget): a pulsing dot in the top bar,
 battery power and forecast, CPU/MEM/DISK rings and a few small tools. Interface in Ukrainian. No root; the only optional dependency is `ddcutil`.
 Developed and tested on Ubuntu 26.04 (Wayland), Dell Latitude E5550.
 
@@ -14,6 +14,12 @@ Remove: `gnome-extensions disable powerwidget@yunkoroman`, delete the link in
 ## Test
 
     gjs -m tests/test.js
+
+## New GNOME versions
+
+On a GNOME Shell newer than `TESTED` in `lib/health.js` the widget warns once that it needs an update. A feature that
+fails is reported once and listed at the top of the popup; the rest keeps working. After testing a new version raise
+`TESTED`, and add the version to `shell-version` in `metadata.json` if it is not there.
 
 ## Dot colours
 
@@ -41,7 +47,9 @@ Remove: `gnome-extensions disable powerwidget@yunkoroman`, delete the link in
 
 ## Layout
 
-    extension.js      top bar dot, popup, shortcuts
+    extension.js      loader, warns if the widget cannot start
+    lib/app.js        top bar dot, popup, shortcuts
+    lib/health.js     isolates broken features, update warnings (tested)
     prefs.js          preferences window
     lib/core.js       pure logic (tested)
     lib/system.js     sysfs and procfs reads
